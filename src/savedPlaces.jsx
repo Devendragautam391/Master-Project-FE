@@ -27,7 +27,7 @@ export const savedPlacesStorageKey = (user) => storageKey(STORAGE_PREFIX, user);
 export const berryStatusStorageKey = (user) => storageKey(BERRY_STATUS_STORAGE_PREFIX, user);
 export const readSavedPlaces = (user) => readStorage(savedPlacesStorageKey(user), [], Array.isArray);
 export const writeSavedPlaces = (user, places) => writeStorage(savedPlacesStorageKey(user), places);
-export const readBerryStatuses = (user) => readStorage(berryStatusStorageKey(user), {}, isPlainObject);
+export const readBerryStatuses = (user) => /** @type {Record<string, { statusOption?: string, savedAt?: string, updatedAt?: string }>} */ (readStorage(berryStatusStorageKey(user), {}, isPlainObject));
 export const writeBerryStatuses = (user, statuses) => writeStorage(berryStatusStorageKey(user), statuses || {});
 export const mapSavedPlace = (place) => ({ ...place, id: String(place.favorite_id ?? place.id ?? place.location_id), locationId: String(place.location_id ?? place.locationId ?? place.id), savedAt: place.created_at ?? place.savedAt });
 export async function fetchSavedPlaces(user) {

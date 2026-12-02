@@ -2,7 +2,7 @@ import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { Activity, ArrowLeft, Check, Copy, Navigation2, Save, Sparkles, X } from 'lucide-react';
 import UserContext from './components/userContext.jsx';
 import { readSavedPlaces, saveAndSyncPlace, userIdForApi, readBerryStatuses, writeBerryStatuses, fetchBerryStatuses, saveBerryStatus, berryStatusExpiresAt } from './savedPlaces.jsx';
-const OPTIONS = [{ value: 'empty at all', label: 'Empty at all', color: 'bg-red-500', ring: 'ring-red-400' }, { value: 'available few', label: 'Available few', color: 'bg-yellow-400', ring: 'ring-yellow-300' }, { value: 'available plenty', label: 'Available Plenty', color: 'bg-green-500', ring: 'ring-green-400' }];
+const OPTIONS = [{ value: 'empty at all', label: 'Empty at all', color: 'bg-red-500', ring: 'ring-red-400' }, { value: 'available few', label: 'Available few', color: 'bg-orange-500', ring: 'ring-orange-400' }, { value: 'available plenty', label: 'Available Plenty', color: 'bg-green-500', ring: 'ring-green-400' }];
 const box = 'status-info-box fixed bottom-5 left-1/2 -translate-x-1/2 z-40 bg-slate-900/95 backdrop-blur-md border border-slate-700/80 rounded-2xl shadow-2xl p-3.5 sm:p-4 text-xs text-slate-100 animate-in fade-in slide-in-from-bottom-4 duration-200 select-none';
 const action = 'flex items-center justify-center gap-1 py-2 px-1.5 rounded-xl text-[10px] font-semibold shadow-md transition cursor-pointer';
 const icon = 'w-3 h-3';

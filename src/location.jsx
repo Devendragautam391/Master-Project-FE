@@ -43,7 +43,7 @@ export default function Location({ map }) {
     const selectEvent = (event) => selectPlace(event.detail);
     const handleMapClick = (event) => {
       const target = event.originalEvent?.target;
-      if (target?.closest?.('.maplibregl-ctrl,.weather-toolbar,.weather-widget,.location-info-box,.status-info-box,.saved-location-marker')) return;
+      if (target?.closest?.('.maplibregl-ctrl,.weather-toolbar,.weather-widget,.location-info-box,.status-info-box,.saved-location-marker,.berry-status-count-box')) return;
       if (map.getLayer?.('bilberry-points') && map.queryRenderedFeatures(event.point, { layers: ['bilberry-points'] }).length) return close();
       window.dispatchEvent(new Event('general_location_selected'));
       const { lng, lat } = event.lngLat;

@@ -10,6 +10,7 @@ import GpsControl from './gpsControl.jsx';
 import SearchLocation from './searchLocation.jsx';
 import Location from './location.jsx';
 import Weather from './components/Weather.jsx';
+import BerryStatusCount from './berryStatusCount.jsx';
 import { LogOut, Sparkles } from 'lucide-react';
 
 setWorkerUrl('/maplibre-gl-worker.mjs');
@@ -20,21 +21,21 @@ function Dashboard({ user, onLogout }) {
   const mapRef = useRef(null);
   const observationsRequestRef = useRef(null);
   const [mapReady, setMapReady] = useState(false);
-  const [baseMapMode, setBaseMapMode] = useState('satellite'), [showBerryLayer, setShowBerryLayer] = useState(true), [rawGeojson, setRawGeojson] = useState({ type: 'FeatureCollection', features: [] }), [isLoading, setIsLoading] = useState(true), [selectedFeature, setSelectedFeature] = useState(null);
-  const getStyle = (mode) => /** @type {import('maplibre-gl').StyleSpecification} */ (mode === 'topographic' ? getTopographicStyle() : getSatelliteStyle());
+  const [baseMapMode, setBaseMapMode] = useState('satellite'), [showBerryLayer, setShowBerryLayer] = useState(true),
+      [rawGeojson, setRawGeojson] = useState({ type: 'FeatureCollection', features: [] }), [isLoading, setIsLoading] = useState(true),
+      [selectedFeature, setSelectedFeature] = useState(null);
+  const getStyle = (mode) => (mode === 'topographic' ? getTopographicStyle() : getSatelliteStyle());
   useEffect(() => {
     const onErr = (e) => { if (e?.message?.includes('could not be decoded') || e?.error?.name === 'InvalidStateError') e.preventDefault(); };
     const onRej = (e) => { if (e?.reason?.message?.includes('could not be decoded') || e?.reason?.name === 'InvalidStateError') e.preventDefault(); };
     window.addEventListener('error', onErr); window.addEventListener('unhandledrejection', onRej);
     return () => { window.removeEventListener('error', onErr); window.removeEventListener('unhandledrejection', onRej); };
   }, []);
-
   useEffect(() => {
     if (!mapContainer.current || mapRef.current) return;
     const map = new MapLibreMap({
       container: mapContainer.current,
-      /** @type {import('maplibre-gl').StyleSpecification} */
-      style: /** @type {import('maplibre-gl').StyleSpecification} */ (getStyle(baseMapMode)),
+      style: (getStyle(baseMapMode)),
       center: [26.0, 64.5], zoom: 4.9, minZoom: 3.8, maxZoom: 17,
       maxBounds: [[10.0, 54.0], [42.0, 75.0]], attributionControl: false,
     });
@@ -80,7 +81,6 @@ function Dashboard({ user, onLogout }) {
     setBaseMapMode(newMode);
     mapRef.current.setStyle(getStyle(newMode));
   };
-
   return (
     <div className="relative w-screen h-screen overflow-hidden bg-slate-950 font-sans text-slate-100 flex flex-col select-none">
       <header className="dashboard-nav relative z-20 flex items-center justify-between px-3 py-2 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 shadow-md gap-3">
@@ -98,7 +98,6 @@ function Dashboard({ user, onLogout }) {
             <strong>{isLoading ? '…' : rawGeojson.features.length.toLocaleString()}</strong>
             <small>Observations Displayed</small>
            </span>
-
         </div><button type="button" onClick={onLogout} className="weather-control logout-control px-4 py-2 rounded-lg bg-purple-950/70 border border-purple-400/80 text-slate-50 hover:bg-purple-700 font-semibold transition cursor-pointer shrink-0">
            <LogOut className="inline-block w-3.5 h-3.5 mr-1" />Logout
         </button>
@@ -121,6 +120,7 @@ function Dashboard({ user, onLogout }) {
           <Blueberry map={mapRef.current} geojson={rawGeojson} berryColor={BERRY.color} showLayer={showBerryLayer} onSelectFeature={setSelectedFeature} />
         )}
         <GpsControl map={mapRef.current} />
+        <BerryStatusCount />
         <Location map={mapRef.current} />
         <Status selectedFeature={selectedFeature} onClose={() => setSelectedFeature(null)} map={mapRef.current} />
       </div>

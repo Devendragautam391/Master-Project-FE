@@ -83,9 +83,7 @@ html, body, #root {
 }
 
 .gps-location-pulse,
-.gps-location-core {position: absolute;border-radius: 50%;
-}
-
+.gps-location-core {position: absolute;border-radius: 50%;}
 .gps-location-pulse {
   width: 32px;
   height: 32px;
@@ -150,8 +148,8 @@ html, body, #root {
 .weather-toolbar {justify-content: space-between;gap: 20px;}
 .weather-toolbar > .toolbar-controls {display: contents;}
 .weather-toolbar > * {flex-shrink: 0;}
-.weather-toolbar > .h-5 {margin-inline: 2px;}
 
+.weather-toolbar > .h-5 {margin-inline: 2px;}
 .weather-control {
   min-height: 32px;
   box-sizing: border-box;
@@ -288,8 +286,8 @@ html, body, #root {
 .maplibregl-popup-anchor-top .maplibregl-popup-tip {border-bottom-color: #0f172a !important;}
 .maplibregl-popup-anchor-bottom .maplibregl-popup-tip {border-top-color: #0f172a !important;}
 .maplibregl-popup-anchor-left .maplibregl-popup-tip {border-right-color: #0f172a !important;}
-.maplibregl-popup-anchor-right .maplibregl-popup-tip {border-left-color: #0f172a !important;}
 
+.maplibregl-popup-anchor-right .maplibregl-popup-tip {border-left-color: #0f172a !important;}
 .maplibregl-popup-close-button {
   color: #94a3b8 !important;
   font-size: 18px !important;
@@ -328,7 +326,29 @@ html, body, #root {
   padding: 2px 6px !important;
 }
 
+.berry-status-counter {
+  display: flex;
+  min-width: 60px;
+  height: 21px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  background-color: rgba(15, 23, 42, 0.85);
+  color: #f1f5f9;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.berry-status-counter:hover,
+.berry-status-counter[aria-expanded="true"] {background-color: rgba(30, 41, 59, 0.96);}
 .maplibregl-ctrl-attrib,
+
 .maplibregl-ctrl-bottom-right,
 .maplibregl-ctrl-geolocate {display: none !important;}
 
@@ -360,9 +380,7 @@ html, body, #root {
   transition: all 0.15s ease-out;
 }
 
-.observation-hover-popup {filter: none !important;box-shadow: none !important;
-}
-
+.observation-hover-popup {filter: none !important;box-shadow: none !important;}
 .observation-hover-popup .maplibregl-popup-content {
   width: max-content;
   max-width: 150px;
